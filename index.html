@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lanchonete Senac-DF - Cardápio Digital</title>
+  <link rel="shortcut icon" href="img/logo-lanchonete-senac.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <div class="logo">
+        <img class="logo-icon" src="img/logo-lanchonete-senac.png"></img>
+        <div>
+          <h1>Lanchonete Escola Senac-DF</h1>
+          <p>Lanches quentinhos de alunos para alunos</p>
+        </div>
+      </div>
+
+      <button id="btn-abrir-carrinho" class="btn-carrinho" aria-label="Abrir carrinho">
+       <i class="fa-solid fa-basket-shopping"></i> Minha Cestinha
+        <span id="badge-carrinho" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="controles">
+      <input type="text" id="input-busca" placeholder="Buscar lanche, bebida ou sobremesa..." autocomplete="off" />
+
+      <div class="filtros" id="container-filtros">
+        <button class="btn-filtro ativo" data-categoria="todos">Todos</button>
+        <button class="btn-filtro" data-categoria="lanches">Lanches</button>
+        <button class="btn-filtro" data-categoria="bebidas">Bebidas</button>
+        <button class="btn-filtro" data-categoria="sobremesas">Sobremesas</button>
+      </div>
+    </section>
+
+    <section id="grid-produtos" class="grid-produtos"></section>
+  </main>
+
+  <div id="overlay-carrinho" class="overlay oculto"></div>
+
+  <aside id="drawer-carrinho" class="drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Seu Pedido</h2>
+      <button id="btn-fechar-carrinho" class="btn-fechar" aria-label="Fechar carrinho">&times;</button>
+    </div>
+
+    <div id="lista-carrinho" class="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <div class="cep-box">
+        <label for="input-cep">Endereço de entrega (CEP)</label>
+        <div class="cep-input-group">
+          <input type="text" id="input-cep" placeholder="Ex: 70040010" maxlength="9" />
+          <button id="btn-buscar-cep" type="button">Buscar</button>
+        </div>
+        <p id="endereco-resultado" class="endereco-texto"></p>
+      </div>
+
+      <div class="resumo-total">
+        <span>Total:</span>
+        <strong id="valor-total">R$ 0,00</strong>
+      </div>
+
+      <button id="btn-finalizar" class="btn-finalizar">
+        Finalizar no WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast oculto"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
